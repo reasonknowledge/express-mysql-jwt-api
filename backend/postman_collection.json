@@ -1,0 +1,436 @@
+{
+  "info": {
+    "name": "Express MySQL JWT API - Tests",
+    "description": "Collection Postman pour tester l'API Express.js + MySQL + JWT - Gestion des admins et étudiants avec authentification JWT via cookies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Vérifier l'API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [""]
+            },
+            "description": "Test basique pour vérifier que l'API répond. Retourne un message de bienvenue."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentification Admin",
+      "item": [
+        {
+          "name": "Créer un compte admin (Signup)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Principal\",\n  \"email\": \"admin@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Créer le premier administrateur (accessible sans auth si aucun admin n'existe). Les admins suivants nécessitent un JWT valide."
+          },
+          "response": []
+        },
+        {
+          "name": "Se connecter (Signin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Se connecter et recevoir un cookie JWT (jwt_token). Le cookie est HttpOnly et expire après 1 heure."
+          },
+          "response": []
+        },
+        {
+          "name": "Se déconnecter (Logout)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "logout"]
+            },
+            "description": "Supprimer le cookie JWT et déconnecter l'utilisateur"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Gestion des Admins",
+      "item": [
+        {
+          "name": "Lister tous les admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", ""]
+            },
+            "description": "Récupérer la liste de tous les administrateurs (sans les mots de passe). Nécessite JWT valide."
+          },
+          "response": []
+        },
+        {
+          "name": "Voir un admin par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Récupérer les détails d'un administrateur par son ID (remplace {{admin_id}} par un nombre, ex: 1)"
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier un admin (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Modifié\",\n  \"email\": \"admin@test.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Modifier un administrateur par son ID. Le mot de passe sera haché automatiquement si fourni dans 'pass'."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Supprimer un administrateur par son ID (ATTENTION: irréversible)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Gestion des Étudiants",
+      "item": [
+        {
+          "name": "Lister tous les étudiants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Récupérer la liste de tous les étudiants (nécessite JWT valide)"
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un étudiant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Marie\",\n  \"email\": \"marie.dupont@example.com\",\n  \"filiere\": \"Informatique\",\n  \"annee\": 2024\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Créer un nouvel étudiant. L'année doit être au format YYYY (nombre)."
+          },
+          "response": []
+        },
+        {
+          "name": "Voir un étudiant par ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Récupérer les détails d'un étudiant spécifique par son ID (remplace {{student_id}} par un nombre)"
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier un étudiant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Marie\",\n  \"email\": \"marie.dupont@example.com\",\n  \"filiere\": \"Mathematics\",\n  \"annee\": 2024\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Modifier les informations d'un étudiant existant"
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un étudiant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Supprimer un étudiant de la base de données"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tests d'erreur",
+      "item": [
+        {
+          "name": "Accès sans authentification - Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/admins/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", ""]
+            },
+            "description": "Test sans JWT - Doit retourner 401 'Non autorisé : Token non fourni'"
+          },
+          "response": []
+        },
+        {
+          "name": "Accès sans authentification - Étudiants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", ""]
+            },
+            "description": "Test sans JWT - Doit retourner 401 'Non autorisé : Token non fourni'"
+          },
+          "response": []
+        },
+        {
+          "name": "Connexion avec mauvais mot de passe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"pass\": \"mauvaismotdepasse\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Doit retourner 401 avec erreur 'Mot de passe invalide'"
+          },
+          "response": []
+        },
+        {
+          "name": "Connexion avec email inexistant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"inexistant@test.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Doit retourner 401 avec erreur 'Admin non trouvé'"
+          },
+          "response": []
+        },
+        {
+          "name": "Créer admin sans mot de passe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test\",\n  \"email\": \"test@test.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Doit retourner 400 avec erreur 'Le mot de passe est requis pour créer un admin'"
+          },
+          "response": []
+        },
+        {
+          "name": "Voir un étudiant inexistant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/students/99999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "students", "99999"]
+            },
+            "description": "Doit retourner 404 avec message 'Étudiant non trouvé'"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_id",
+      "value": "1",
+      "type": "string",
+      "description": "ID d'un administrateur (entier auto-incrémenté)"
+    },
+    {
+      "key": "student_id",
+      "value": "1",
+      "type": "string",
+      "description": "ID d'un étudiant (entier auto-incrémenté)"
+    }
+  ]
+}
